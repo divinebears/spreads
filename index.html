@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lenormand Oracle · Rana George System</title>
+  <meta name="description" content="Lenormand card reading app using the Rana George 42-card system with multiple spreads." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1 class="gold-text">Lenormand Oracle</h1>
+      <p class="subtitle">Rana George System · 42 Cards</p>
+    </header>
+
+    <!-- Back button -->
+    <button id="btn-back" class="btn-back hidden">← Back</button>
+
+    <!-- Step 1: Context -->
+    <section id="step-context" class="step active">
+      <h2>Choose Your Context</h2>
+      <div class="context-grid">
+        <button class="context-btn" data-context="future"><span class="icon">🔮</span><span>Future</span></button>
+        <button class="context-btn" data-context="money"><span class="icon">💰</span><span>Money</span></button>
+        <button class="context-btn" data-context="love"><span class="icon">❤️</span><span>Love</span></button>
+        <button class="context-btn" data-context="health"><span class="icon">🌿</span><span>Health</span></button>
+        <button class="context-btn" data-context="spiritual"><span class="icon">✨</span><span>Spiritual</span></button>
+      </div>
+    </section>
+
+    <!-- Step 2: Spread -->
+    <section id="step-spread" class="step">
+      <h2>Choose Your Spread</h2>
+      <div class="spread-grid">
+        <button class="spread-btn" data-spread="line5">
+          <div class="spread-preview"><span></span><span></span><span></span><span></span><span></span></div>
+          <strong>5-Card Line</strong><small>Horizontal spread</small>
+        </button>
+        <button class="spread-btn" data-spread="line7">
+          <div class="spread-preview"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <strong>7-Card Line</strong><small>Horizontal spread</small>
+        </button>
+        <button class="spread-btn" data-spread="box9">
+          <div class="spread-preview-grid box-preview">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <strong>Box Spread</strong><small>3×3 · 9 cards</small>
+        </button>
+        <button class="spread-btn" data-spread="optionAB">
+          <div class="spread-preview-grid option-preview">
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+          </div>
+          <strong>Option A / B</strong><small>2+ columns · 3 cards each</small>
+        </button>
+        <button class="spread-btn" data-spread="grandTableau">
+          <div class="spread-preview-grid gt-preview">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <strong>Grand Tableau</strong><small>8×5 · 40 cards</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 3: Question (+ options for optionAB) -->
+    <section id="step-question" class="step">
+      <h2>Ask Your Question</h2>
+      <p class="context-label">Context: <span id="selected-context"></span></p>
+      <textarea id="question-input" placeholder="What does the universe want me to know..."></textarea>
+
+      <div id="options-section" class="hidden">
+        <p class="options-title">Define your options</p>
+        <div id="option-inputs"></div>
+        <button id="btn-add-option" class="btn-add-option">+ Add Option</button>
+      </div>
+
+      <button id="btn-to-shuffle" class="btn-gold" disabled>Continue</button>
+    </section>
+
+    <!-- Step 4: Shuffle -->
+    <section id="step-shuffle" class="step">
+      <h2 id="shuffle-title">Ready to Shuffle</h2>
+      <div id="card-stack" class="float-anim">
+        <img class="shuffling-card" src="https://img1.wsimg.com/isteam/ip/5d9ea9ac-1316-46e6-9fc9-1799679168d0/RGL_back.jpg" alt="Card back" />
+        <img class="shuffling-card" src="https://img1.wsimg.com/isteam/ip/5d9ea9ac-1316-46e6-9fc9-1799679168d0/RGL_back.jpg" alt="Card back" />
+        <img class="shuffling-card" src="https://img1.wsimg.com/isteam/ip/5d9ea9ac-1316-46e6-9fc9-1799679168d0/RGL_back.jpg" alt="Card back" />
+        <img class="shuffling-card" src="https://img1.wsimg.com/isteam/ip/5d9ea9ac-1316-46e6-9fc9-1799679168d0/RGL_back.jpg" alt="Card back" />
+        <img class="shuffling-card" src="https://img1.wsimg.com/isteam/ip/5d9ea9ac-1316-46e6-9fc9-1799679168d0/RGL_back.jpg" alt="Card back" />
+        <img class="shuffling-card" src="https://img1.wsimg.com/isteam/ip/5d9ea9ac-1316-46e6-9fc9-1799679168d0/RGL_back.jpg" alt="Card back" />
+        <img class="shuffling-card" src="https://img1.wsimg.com/isteam/ip/5d9ea9ac-1316-46e6-9fc9-1799679168d0/RGL_back.jpg" alt="Card back" />
+        <img class="shuffling-card" src="https://img1.wsimg.com/isteam/ip/5d9ea9ac-1316-46e6-9fc9-1799679168d0/RGL_back.jpg" alt="Card back" />
+      </div>
+      <button id="btn-shuffle" class="btn-gold">✨ Shuffle & Draw</button>
+    </section>
+
+    <!-- Step 5: Reveal -->
+    <section id="step-reveal" class="step">
+      <div id="new-reading-wrap">
+        <button id="btn-new-reading" class="btn-outline">New Reading</button>
+      </div>
+      <p class="reading-info"><span id="reveal-context"></span> · "<span id="reveal-question"></span>"</p>
+      <div id="option-labels" class="hidden"></div>
+      <div id="cards-row" class="cards-row"></div>
+      <div id="card-meanings" class="hidden"></div>
+    </section>
+
+    <audio id="shuffling-audio" preload="auto" loop>
+      <source src="https://media.vocaroo.com/mp3/17NqZ6dGqyAa" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
